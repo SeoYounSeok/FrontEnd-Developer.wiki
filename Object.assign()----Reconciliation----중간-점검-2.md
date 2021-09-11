@@ -20,3 +20,4 @@ console.log(returnedTarget);
 1. 타입 > 키 > children 를 순서대로 확인
 2. 가상 돔을 비교시 사용 < 공문에서 조금 더 확인
 ```
+
