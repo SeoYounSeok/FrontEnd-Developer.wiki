@@ -41,4 +41,54 @@ useEffect => dependency array
 ```
 ##### 커스텀 훅 코드
 ```
+<!DOCTYPE html>
+<html lang="en">
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+      const rootElement = document.getElementById("root");
+
+      // 커스텀 훅 제작 - useState, useEffect 반복사용 제거를 위함 
+      const useLocalStorage = (itemName, initValue = "") => {
+        const [state, setState] = React.useState(() => {
+          return window.localStorage.getItem(itemName) || initValue;
+        });
+        React.useEffect(() => {
+          window.localStorage.setItem(itemName, state);
+        }, [state]);
+
+        return [state, setState];
+      };
+      // App 컴포넌트
+      const App = () => {
+        const [keyword, setKeyword] = useLocalStorage("keyword");
+        const [result, setResult] = useLocalStorage("result");
+        // localStorage 에 함수 호출 시, string 으로 값을 받고 있는데, typing 같은 경우, boolean 값이 므로 두 번째 인자를 받음.
+        const [typing, setTyping] = useLocalStorage("typing", false);
+
+        const handleChange = (event) => {
+          setKeyword(event.target.value);
+          setTyping(true);
+        };
+        const handleClick = () => {
+          setTyping(false);
+          setResult(`you found this ${keyword}`);
+        };
+
+        return (
+          <>
+            <input onChange={handleChange} value={keyword} />
+            <button onClick={handleClick}> search </button>
+            <p> {typing ? `I will find this ${keyword}!!!`: result}</p>
+          </>
+        );
+      };
+
+      ReactDOM.render(<App />, rootElement);
+    </script>
+  </body>
+</html>
 ```
