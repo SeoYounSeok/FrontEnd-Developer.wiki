@@ -92,3 +92,30 @@ useEffect => dependency array
   </body>
 </html>
 ```
+
+#### HOOK FLOW
+
+```
+1. App-Child
+컴포넌트를 그리고 훅을 이용했는데, 그 훅이 언제 부르고 사라지고 중첩적으로 컴포넌트를 그렸을 때 컴포넌트 간에 훅의 호출 타이밍을 보자는 것을 목적
+
+* 정리
+ - useState 으로 정의를 내렸을 때, 이전 값을 가지고 있기 때문에 prev 를 활용하여 boolean 일 경우 (prev) => !prev 를 활요하여, true / false 를 무제한으로 바꿀 수 있다.
+ - useEffect 는 render 이 끝난 후에 발생한다. 이유는 사이드 이펙트니까~ 부수 효과 이기 때문에...^^!
+
+2. Clean up
+
+* 정리
+ - useEffect 사용 시 clean up 함수 호출 되고, useEffect 가 실행된다.
+    
+clean-up 함수 설정 => mount 가 되었을 때는 호출 되지 않지만, 한 번이라도 설정이 되어 있으면 cleanup을 시켜주고 useEffect를 호출 하는 식으로 된다.
+즉, useEffect 안에 localStorage.setItem 을 사용한 경우 clean up 함수에서 초기화를 시켜준다 아래 코드를 보자.
+
+ useEffect() => {
+    window.localStorage.setItem("변수", "들어갈 값");
+    // clean - up 함수
+    return () => {
+        localStorage.clear();
+    }
+ } 
+```
