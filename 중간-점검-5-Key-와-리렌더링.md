@@ -134,3 +134,11 @@ Keys 속성은 지정하는 것은 어렵지 않지만 유일한 값으로 설�
 ```
 예) ID , PASSWORD / BUTTON 로그인 구축, // ID 와 PASSWORD 모두 입력이 되어 있을 때만 BUTTON ENABLED 되도록 한다.
 ```
+
+#### Data Fetch API
+```
+Fetch API
+
+서버 로 부터 데이터를 가져와서 프론트에 뿌려주는 형식으로 진행한다.
+API  의 방식은 여러가지 이므로 확인해보고 사용을 추천한다. fetch / axois  등등
+```
